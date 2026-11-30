@@ -1,15 +1,15 @@
 module Year2025.Day07
 
 open System
-open System.IO
+open AoC
 
 type Cell =
     | Empty
     | StartPoint
     | Splitter
 
-let input =
-    File.ReadAllLines("input.txt")
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun line ->
         line.ToCharArray()
         |> Array.map (fun c ->
@@ -20,8 +20,8 @@ let input =
         )
     )
 
-let findStartPoint =
-    input.[0]
+let findStartPoint (grid: Cell array array) =
+    grid.[0]
     |> Array.indexed
     |> Array.find (fun (_, cell) -> cell = StartPoint)
     |> fst
@@ -37,11 +37,11 @@ let splitBeams beamsCount (row : Cell array) =
         |> List.distinct
     (newBeams, count)
 
-let part1 () =
-    input
-    |> Array.fold splitBeams ([findStartPoint], 0)
+let part1 (input: string) =
+    let grid = parse input
+    grid
+    |> Array.fold splitBeams ([findStartPoint grid], 0)
     |> snd
-    |> printfn "Part 1: %d"
 
 let timelines (beams : int64 array) (row : Cell array) =
     for i in 0 .. Array.length row - 1 do
@@ -51,11 +51,11 @@ let timelines (beams : int64 array) (row : Cell array) =
            beams.[i] <- 0L
     beams
 
-let part2 () =
-    let beams = Array.create (Array.length input.[0]) 0L
-    beams.[findStartPoint] <- 1
+let part2 (input: string) =
+    let grid = parse input
+    let beams = Array.create (Array.length grid.[0]) 0L
+    beams.[findStartPoint grid] <- 1
 
-    input
+    grid
     |> Array.fold timelines beams
     |> Array.sum
-    |> printfn "Part 2: %d"

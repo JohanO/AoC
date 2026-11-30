@@ -1,11 +1,11 @@
 ﻿module Year2024.Day10
 
-open System.IO
+open AoC
 
 type Point = { X: int; Y: int; Z: int }
 
-let day10Input = 
-    File.ReadAllLines "./input.txt"
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun row -> row.ToCharArray() |> Array.map (fun c -> int c - int '0'))
 
 let toPoints (input : int array array) =
@@ -42,3 +42,6 @@ let firstPart input =
 
 let secondPart input =
     input |> findTrails List.length
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

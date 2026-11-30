@@ -398,3 +398,6 @@ FodyWeavers.xsd
 *.sln.iml
 
 input.txt
+
+# Advent of Code asks that puzzle inputs and texts are not published
+/inputs/

@@ -2,9 +2,6 @@
 
 open System.Text.RegularExpressions
 
-let day03Input =
-    System.IO.File.ReadAllText("input.txt")
-
 let mulRx = new Regex(@"mul[\(]\d+,\d+[\)]", RegexOptions.Compiled)
 
 let digitsRx = new Regex(@"\d+", RegexOptions.Compiled)
@@ -63,3 +60,6 @@ let secondPart input =
     |> fullRx.Matches
     |> Seq.map (fun v -> toInstruction v.Value)
     |> Seq.fold step (Enabled 0)
+
+let part1 (input: string) = firstPart input
+let part2 (input: string) = secondPart input

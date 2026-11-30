@@ -1,11 +1,12 @@
 ﻿module Year2024.Day02
 
 open System
+open AoC
 
 type Level = Increasing | Decreasing
 
-let day02Input =
-    System.IO.File.ReadLines("input.txt")
+let parse (input: string) =
+    Input.lines input
     |> Seq.map (fun s -> s.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Array.map int |> Seq.toList)
     |> Seq.toList
 
@@ -46,3 +47,6 @@ let secondPart input =
     |> List.map damper
     |> List.filter (fun x -> x)
     |> List.length
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

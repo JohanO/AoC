@@ -1,16 +1,14 @@
 module Year2025.Day02
 
 open System
-open System.IO
 
 type IdRange = {
     Min : int64
     Max : int64
 }
 
-let day2Input =
-    File.ReadAllText("input.txt")
-    |> _.Split(",", StringSplitOptions.RemoveEmptyEntries)
+let parse (input: string) =
+    input.Split(",", StringSplitOptions.RemoveEmptyEntries)
     |> Array.map (fun s ->
         let parts = s.Split("-")
         { Min = int64 parts[0]
@@ -26,12 +24,11 @@ let isInvalidId1 id =
         let rightHalf = idStr.[halfSize..size - 1]
         leftHalf = rightHalf
 
-let part1 () =
-    day2Input
+let part1 (input: string) =
+    parse input
     |> Array.collect (fun range -> [| range.Min .. range.Max |])
     |> Array.filter isInvalidId1
     |> Array.sum
-    |> printfn "Part 1: %d"
 
 
 let isInvalidId2 id =
@@ -44,9 +41,8 @@ let isInvalidId2 id =
     let size = idStr.Length / 2
     hasDuplicates idStr size
 
-let part2 () =
-    day2Input
+let part2 (input: string) =
+    parse input
     |> Array.collect (fun range -> [| range.Min .. range.Max |])
     |> Array.filter isInvalidId2
     |> Array.sum
-    |> printfn "Part 2: %d"

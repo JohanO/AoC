@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "Current puzzle": {
+      "commandName": "Project"
+    },
+    "Current puzzle (example input)": {
+      "commandName": "Project",
+      "commandLineArgs": "--example"
+    },
+    "Interactive": {
+      "commandName": "Project",
+      "commandLineArgs": "interactive"
+    },
+    "Status": {
+      "commandName": "Project",
+      "commandLineArgs": "status"
+    }
+  }
+}

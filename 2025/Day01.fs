@@ -1,7 +1,6 @@
 module Year2025.Day01
 
 open System
-open System.IO
 
 let dial = 100
 
@@ -12,9 +11,8 @@ type rotation = {
     Count : int
 }
 
-let day1Input =
-    File.ReadAllText("input.txt")
-    |> _.Split("\n", StringSplitOptions.RemoveEmptyEntries)
+let parse (input: string) =
+    input.Split("\n", StringSplitOptions.RemoveEmptyEntries)
     |> Array.map (fun s -> {
         Direction = if s.[0] = 'L' then Left else Right
         Count = s.[1..] |> int
@@ -33,11 +31,10 @@ let countZeros (pos, zeroCount) rotation =
     let newPos = move pos rotation
     if newPos = 0 then (newPos, zeroCount + 1) else (newPos, zeroCount)
 
-let part1 () =
-    day1Input
+let part1 (input: string) =
+    parse input
     |> Array.fold countZeros (50, 0)
     |> snd
-    |> printfn "Part 1: %d"
 
 let countZeroPassages (pos, zeroPassages) rotation =
     let newPos = move pos rotation
@@ -51,9 +48,8 @@ let countZeroPassages (pos, zeroPassages) rotation =
     Console.WriteLine($"Moving {rotation.Direction} {rotation.Count} steps from {pos} to {newPos} passing {passages} zeros")
     (newPos, zeroPassages + passages)
 
-let part2 () =
-    day1Input
+let part2 (input: string) =
+    parse input
     |> Array.fold countZeroPassages (50, 0)
     |> snd
-    |> printfn "Part 2: %d"
     

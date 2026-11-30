@@ -1,32 +1,31 @@
 module Year2025.Day05
 
 open System
-open System.IO
+open AoC
 
 type IdRange = { Min: int64; Max: int64 }
 
-let freshIds =
-    File.ReadAllLines("input.txt")
+let parseFreshIds (input: string) =
+    Input.lines input
     |> Array.takeWhile (fun line -> line <> "")
     |> Array.map (fun line -> 
         let parts = line.Split('-', StringSplitOptions.RemoveEmptyEntries)
         { Min = int64 parts.[0]; Max = int64 parts.[1] })
 
-let availableIds =
-    File.ReadAllLines("input.txt")
+let parseAvailableIds (input: string) =
+    Input.lines input
     |> Array.skipWhile (fun line -> line <> "")
     |> Array.skip 1
     |> Array.map int64
 
-let isFresh id =
+let isFresh freshIds id =
     freshIds
     |> Array.exists (fun range -> id >= range.Min && id <= range.Max)
 
-let part1 () =
-    availableIds
-    |> Array.filter isFresh
+let part1 (input: string) =
+    parseAvailableIds input
+    |> Array.filter (isFresh (parseFreshIds input))
     |> Array.length
-    |> printfn "Part 1: %d"
 
 let overlap a b =
     (a.Max < b.Min || a.Min > b.Max) |> not
@@ -40,10 +39,9 @@ let reduceOverlap (curRange, cleared) range =
     else 
         (range, curRange :: cleared)
 
-let part2 () =
-    freshIds
+let part2 (input: string) =
+    parseFreshIds input
     |> Array.sortBy (fun range -> range.Min)
     |> Array.fold reduceOverlap ({Min = 0; Max = -1;}, [])
     |> (fun p -> fst p :: snd p)
     |> List.sumBy (fun r -> r.Max - r.Min + 1L)
-    |> printfn "Part 2: %i"

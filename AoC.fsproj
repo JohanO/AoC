@@ -6,9 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="input.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <!-- Order matters in F#: what solutions may use, then solutions, then the runner. -->
+    <Compile Include="Framework\Input.fs" />
     <Compile Include="2015\Day01.fs" />
     <Compile Include="2024\Day01.fs" />
     <Compile Include="2024\Day02.fs" />
@@ -29,6 +28,13 @@
     <Compile Include="2025\Day06.fs" />
     <Compile Include="2025\Day07.fs" />
     <Compile Include="2025\Day08.fs" />
+    <!-- New solutions are added above this line -->
+    <Compile Include="Framework\Workspace.fs" />
+    <Compile Include="Framework\Solutions.fs" />
+    <Compile Include="Framework\AocClient.fs" />
+    <Compile Include="Framework\Progress.fs" />
+    <Compile Include="Framework\Runner.fs" />
+    <Compile Include="Framework\Scaffold.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

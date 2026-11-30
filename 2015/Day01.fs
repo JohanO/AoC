@@ -1,17 +1,14 @@
 module Year2015.Day01
 
-open System.IO
-
 let nextFloor current c =
     if c = '(' then current + 1 else current - 1
 
-let part1 () =
-    File.ReadAllText("input.txt")
+let part1 (input: string) =
+    input
     |> Seq.fold nextFloor 0
-    |> printfn "Part 1: %d"
 
-let part2 () =
-    File.ReadAllText("input.txt")
+let part2 (input: string) =
+    input
     |> Seq.fold (fun (floor, position) c ->
         let newFloor = nextFloor floor c
         if floor = 0 && newFloor = -1 then

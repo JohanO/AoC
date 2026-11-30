@@ -1,15 +1,15 @@
 ﻿module Year2024.Day01
 
 open System
-open System.IO
+open AoC
 
-let day01Input =
-    File.ReadLines("input.txt")
+let parse (input: string) =
+    Input.lines input
     |> Seq.map (fun s -> s.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Array.map int64)
     |> Seq.map (fun a -> a.[0], a.[1])
     |> Seq.toList
 
-let distance x1 x2 =
+let distance (x1: int64) x2 =
     abs (x1 - x2)
 
 let firstPart input =
@@ -28,3 +28,5 @@ let secondPart input =
     let right = input |> Seq.map snd
     left |> Seq.map (fun x -> (count x right) * x) |> Seq.sum
 
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

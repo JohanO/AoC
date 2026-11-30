@@ -1,22 +1,20 @@
 module Year2025.Day03
 
 open System
-open System.IO
+open AoC
 
-let day3Input =
-    File.ReadAllText("input.txt")
-    |> _.Split("\r\n", StringSplitOptions.RemoveEmptyEntries)
+let parse (input: string) =
+    Input.lines input
     
 let maxJolt (line : string) =
     let left = line.Substring(0, line.Length - 1) |> Seq.mapi (fun i c -> (i, c)) |> Seq.maxBy snd
     let right = line.[(fst left + 1)..] |> Seq.max
     sprintf "%c%c" (left |> snd) right |> int
 
-let part1 () =
-    day3Input
+let part1 (input: string) =
+    parse input
     |> Array.map maxJolt
     |> Array.sum
-    |> printfn "Part 1: %d"
 
 let maxJolt2 (line : string) =
     let mapped = line |> Seq.mapi (fun i c -> (i, c)) |> Seq.toArray
@@ -50,8 +48,7 @@ let maxJolt2 (line : string) =
     |> Seq.fold (fun acc c -> acc + string c) ""
     |> int64
 
-let part2 () =
-    day3Input
+let part2 (input: string) =
+    parse input
     |> Array.map maxJolt2
     |> Array.sum
-    |> printfn "Part 2: %d"

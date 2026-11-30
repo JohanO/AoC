@@ -1,6 +1,6 @@
 ﻿module Year2024.Day08
 
-open System.IO
+open AoC
 
 module Array2D = 
     let inBounds (a : 'a[,]) (x, y) = 
@@ -21,8 +21,8 @@ module Array2D =
         let height = lst |> List.length 
         Array2D.init height width (fun y x -> lst |> List.item y |> List.item x)
 
-let day08Input =
-    File.ReadAllLines "./input.txt"
+let parse (input: string) =
+    Input.lines input
     |> Array.toList
     |> List.map Seq.toList
 
@@ -60,12 +60,15 @@ let countAntinodes antinodeFinder board =
     |> Set.ofList 
     |> Set.count 
 
-let firstPart =
-    day08Input
+let firstPart input =
+    input
     |> Array2D.fromList 
     |> countAntinodes findAntinodes
 
-let secondPart =
-    day08Input
+let secondPart input =
+    input
     |> Array2D.fromList 
     |> countAntinodes findAntinodesWithHarmonics
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

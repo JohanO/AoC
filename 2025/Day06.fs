@@ -1,7 +1,7 @@
 module Year2025.Day06
 
 open System
-open System.IO  
+open AoC
 
 type Operation =
     | Add
@@ -11,8 +11,8 @@ type Cell =
     | Number of int64
     | Operation of Operation
 
-let input = 
-    File.ReadAllLines("input.txt")
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun line -> line.Split(" ", StringSplitOptions.RemoveEmptyEntries) )
     |> Array.map (Array.map (fun token ->
         match token with
@@ -26,7 +26,8 @@ let number cell =
     | Number n -> n
     | _ -> 0
 
-let part1() =
+let part1 (input: string) =
+    let input = parse input
     let rows = input.Length
     let cols = input.[0].Length
     [for col in 0 .. cols - 1 do
@@ -37,17 +38,14 @@ let part1() =
             | _ -> failwith "Invalid operation" )
     ]
     |> List.sum
-    |> printfn "Part 1: %d"
     
 type Column = {
     Start : int
     End   : int
 }
 
-let input2 =
-    File.ReadAllLines("input.txt")
-
-let part2() =
+let part2 (input: string) =
+    let input2 = Input.lines input
     let rows = input2.Length
     let columns = 
         input2.[rows-1]
@@ -71,4 +69,3 @@ let part2() =
             | '*' -> List.fold (fun acc n -> acc * n) 1L
             | _ -> failwith "Invalid operation" ))
     |> List.sum
-    |> printfn "Part 2: %d"

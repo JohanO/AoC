@@ -1,11 +1,9 @@
 ﻿module Year2024.Day11
 
 open System
-open System.IO
 
-let day11Input = 
-    File.ReadAllText "./input.txt"
-    |> _.Split(" ", StringSplitOptions.RemoveEmptyEntries)
+let parse (input: string) =
+    input.Split(" ", StringSplitOptions.RemoveEmptyEntries)
     |> Array.map int64
     |> Array.toList
 
@@ -40,3 +38,6 @@ let secondPart input =
     |> Array.ofList
     |> Array.Parallel.map (fun x -> blink 75 [x] |> List.length)
     |> Array.sum
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

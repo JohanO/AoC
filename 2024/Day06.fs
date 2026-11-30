@@ -1,12 +1,12 @@
 ﻿module Year2024.Day06
 
-open System.IO
+open AoC
 
 type Direction = Up | Down | Left | Right
 type Position = { X : int; Y : int; Direction : Direction }
 
-let map = 
-    File.ReadAllLines "./input.txt"
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun a -> a.ToCharArray())
 
 let isGuard x =
@@ -20,7 +20,7 @@ let guardDirection x =
     | '>' -> Right
     | _ -> failwith "Invalid guard"
 
-let findGuard =
+let findGuard (map: char array array) =
     let x = map |> Array.findIndex (fun a -> Array.exists isGuard a)
     let y = map.[x] |> Array.findIndex isGuard
     { X = x; Y = y; Direction = guardDirection map.[x].[y] }
@@ -39,23 +39,23 @@ let turn direction =
     | Down -> Left
     | Left -> Up
 
-let rec walk (pos, trail) =
+let rec walk (map: char array array) (pos, trail) =
     let newPos = nextPos pos
     if newPos.X < 0 || newPos.X >= map.Length || newPos.Y < 0 || newPos.Y >= map.[0].Length then
         (newPos, pos :: trail)
     elif map.[newPos.X].[newPos.Y] = '#' then
-        walk ({pos with Direction = turn pos.Direction}, trail)
+        walk map ({pos with Direction = turn pos.Direction}, trail)
     else
-        walk (newPos, pos :: trail)
+        walk map (newPos, pos :: trail)
 
-let firstPart = 
-    walk (findGuard, [])
+let firstPart map = 
+    walk map (findGuard map, [])
     |> snd
     |> List.distinctBy (fun a -> (a.X, a.Y))
     |> List.length
 
 
-let putObstacle x y =
+let putObstacle (map: char array array) x y =
     map
     |> Array.mapi (fun i a -> 
         a |> Array.mapi (fun j b -> 
@@ -73,10 +73,13 @@ let rec walkLoop (map : char array array) (pos, trail) =
         walkLoop map (newPos, pos :: trail)
 
 
-let secondPart =
+let secondPart (map: char array array) =
     [ for i = 0 to map.Length - 1 do
         for j = 0 to map.[0].Length - 1 do
             if map.[i].[j] = '.' then
-                let newMap = putObstacle i j
-                yield walkLoop newMap (findGuard, []) ]
+                let newMap = putObstacle map i j
+                yield walkLoop newMap (findGuard map, []) ]
     |> List.sum
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

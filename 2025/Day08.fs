@@ -1,7 +1,7 @@
 module Year2025.Day08
 
 open System
-open System.IO
+open AoC
 
 type Box =
   { X : int
@@ -19,8 +19,8 @@ type Distance =
 module Distance =
     let Empty = { From = Box.Empty; To = Box.Empty; Distance = 0.0 }
 
-let input =
-    File.ReadAllLines("input.txt")
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun line ->
         let parts = line.Split(',', StringSplitOptions.RemoveEmptyEntries)
         { X = int parts.[0]
@@ -34,7 +34,7 @@ let distance a b =
     + (b.Z - a.Z |> float) ** 2.0 
     |> sqrt
 
-let allDistances (boxIndex, box) =
+let allDistances (input: Box array) (boxIndex, box) =
     [| for i in boxIndex + 1 .. input.Length - 1 do
         let otherBox = input.[i]
         let dist = distance box otherBox
@@ -54,10 +54,11 @@ let makeCircuits (circuits : Box list array) (dist : Distance) =
     | None, Some i -> circuits.[i] <- circuits.[i] @ [dist.From] |> List.distinct; circuits
     | None, None -> Array.append circuits [| [dist.From; dist.To] |]
 
-let part1 () =    
-    input
+let part1 (input: string) =    
+    let boxes = parse input
+    boxes
     |> Array.indexed
-    |> Array.collect allDistances
+    |> Array.collect (allDistances boxes)
     |> Array.sortBy (fun d -> d.Distance)
     |> Array.take 11
     |> Array.fold makeCircuits [||]
@@ -65,19 +66,18 @@ let part1 () =
     |> Array.sortDescending
     |> Array.take 3
     |> Array.fold (fun acc len -> acc * len) 1
-    |> printfn "Part 1: %d"
 
-let makeAllCircuits (circuits : Box list array, last : Distance) (dist : Distance) =
-    match circuits |> Array.tryFind (fun lst -> lst.Length = input.Length) with
+let makeAllCircuits boxCount (circuits : Box list array, last : Distance) (dist : Distance) =
+    match circuits |> Array.tryFind (fun lst -> lst.Length = boxCount) with
     | Some _ -> (circuits, last)
     | None -> (makeCircuits circuits dist, dist)
   
-let part2 () =
-    input
+let part2 (input: string) =
+    let boxes = parse input
+    boxes
     |> Array.indexed
-    |> Array.collect allDistances
+    |> Array.collect (allDistances boxes)
     |> Array.sortBy (fun d -> d.Distance)
-    |> Array.fold makeAllCircuits ([||], Distance.Empty)
+    |> Array.fold (makeAllCircuits boxes.Length) ([||], Distance.Empty)
     |> snd
     |> (fun d -> d.From.X * d.To.X)
-    |> printfn "Part 2: %d"

@@ -1,15 +1,12 @@
 ﻿module Year2024.Day09
 
-open System.IO
-
 type Block =
     | Occupied of int
     | Free
 
 
-let day09Input =
-    File.ReadAllText "./input.txt"
-    |> _.ToCharArray()
+let parse (input: string) =
+    input.ToCharArray()
     |> Array.map (fun c -> int c - int '0')
 
 let toBlocks input =
@@ -65,3 +62,6 @@ let rec compact2 r (disk: Block[]) =
 let secondPart input =
     let disk = input |> toBlocks
     disk |> compact2 (Array.length disk - 1) |> checksum
+
+let part1 (input: string) = input |> parse |> firstPart
+let part2 (input: string) = input |> parse |> secondPart

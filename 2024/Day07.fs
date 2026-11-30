@@ -1,13 +1,13 @@
 ﻿module Year2024.Day07
 
 open System
-open System.IO
+open AoC
 
 type Equation = { Value: int64; Operands: int64 array }
 type Operation = Add | Mul | Con
    
-let day07Input = 
-    File.ReadAllLines "./input.txt"
+let parse (input: string) =
+    Input.lines input
     |> Array.map (fun a -> a.Split(':', StringSplitOptions.RemoveEmptyEntries) |> Array.toList)
     |> Array.map (fun a -> { Value = int64 a.[0]; Operands = a.[1].Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Array.map int64 })
 
@@ -37,8 +37,9 @@ let check equation =
     |> Seq.map (fun ops -> evaluate equation (List.toArray ops))
     |> Seq.exists (fun x -> x = equation.Value)
 
-let firstPart =
-    day07Input
+let secondPart input =
+    input
     |> Array.filter check
     |> Array.sumBy _.Value
-    
+
+let part2 (input: string) = input |> parse |> secondPart
