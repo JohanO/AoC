@@ -23,7 +23,10 @@ let private readInput puzzle source =
         | CustomFile f -> Path.GetFullPath(f, root)
 
     let content =
-        if File.Exists file then Input.normalize (File.ReadAllText file) else ""
+        if File.Exists file then
+            Input.normalize (File.ReadAllText file)
+        else
+            ""
 
     if content = "" then
         let hint =
@@ -89,5 +92,11 @@ let currentPuzzle () =
     Solutions.all.Keys
     |> Seq.maxBy (fun p ->
         let file = sourcePath p
-        let edited = if File.Exists file then File.GetLastWriteTimeUtc file else DateTime.MinValue
+
+        let edited =
+            if File.Exists file then
+                File.GetLastWriteTimeUtc file
+            else
+                DateTime.MinValue
+
         edited, p)

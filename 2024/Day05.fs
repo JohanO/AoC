@@ -2,12 +2,17 @@
 
 open AoC
 
-type Rule = { First : int; Second: int; }
+type Rule = { First: int; Second: int }
 
 let parseRules (input: string) =
     Input.lines input
     |> Array.takeWhile (fun x -> x.Length > 0)
-    |> Array.map (fun a -> a.Split("|")) |> Array.map (fun a -> { First = int a.[0]; Second = int a.[1] })
+    |> Array.map (fun a -> a.Split("|"))
+    |> Array.map (fun a ->
+        {
+            First = int a.[0]
+            Second = int a.[1]
+        })
 
 let parsePages (input: string) =
     Input.lines input
@@ -16,27 +21,27 @@ let parsePages (input: string) =
     |> Array.map (fun a -> a.Split(","))
     |> Array.map (fun a -> a |> Array.map int)
 
-let fulfillsRule rule pages = 
+let fulfillsRule rule pages =
     if Array.contains rule.First pages && Array.contains rule.Second pages then
         Array.findIndex (fun v -> v = rule.First) pages < Array.findIndex (fun v -> v = rule.Second) pages
     else
-       true
+        true
 
 let firstPart (rules, pages) =
     pages
     |> Array.filter (fun p -> rules |> Array.forall (fun r -> fulfillsRule r p))
-    |> Array.map (fun a -> a.[a.Length/2])
+    |> Array.map (fun a -> a.[a.Length / 2])
     |> Array.sum
 
 
 
-let notFullfillsRule rule pages = 
+let notFullfillsRule rule pages =
     if Array.contains rule.First pages && Array.contains rule.Second pages then
         Array.findIndex (fun v -> v = rule.First) pages > Array.findIndex (fun v -> v = rule.Second) pages
     else
-       false
+        false
 
-let reorder rules pages =    
+let reorder rules pages =
     rules
     |> Array.filter (fun r -> Array.contains r.First pages && Array.contains r.Second pages)
     |> Array.groupBy (fun r -> r.First)
@@ -47,7 +52,7 @@ let secondPart (rules, pages) =
     pages
     |> Array.filter (fun p -> rules |> Array.exists (fun r -> notFullfillsRule r p))
     |> Array.map (reorder rules)
-    |> Array.map (fun a -> a.[a.Length/2])
+    |> Array.map (fun a -> a.[a.Length / 2])
     |> Array.sum
 
 let parse (input: string) = parseRules input, parsePages input

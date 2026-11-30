@@ -13,9 +13,11 @@ let private startMarker = "<!-- progress:start -->"
 let private endMarker = "<!-- progress:end -->"
 
 let private header =
-    [ "# Stars per puzzle. One line per year, one character per day, starting with day 1:"
-      "#   2 = both stars, 1 = first star only, . = not solved"
-      "# Edit by hand, or use the 'stars' and 'sync' commands." ]
+    [
+        "# Stars per puzzle. One line per year, one character per day, starting with day 1:"
+        "#   2 = both stars, 1 = first star only, . = not solved"
+        "# Edit by hand, or use the 'stars' and 'sync' commands."
+    ]
 
 let load () : Map<Puzzle, int> =
     if not (File.Exists progressFile) then
@@ -45,20 +47,30 @@ let private starsFor puzzle (progress: Map<Puzzle, int>) =
 
 /// Every year with a calendar, plus any year that has stars or code.
 let private yearsToShow (progress: Map<Puzzle, int>) =
-    [ yield! [ firstYear .. latestYear () ]
-      for puzzle in progress.Keys -> puzzle.Year
-      for puzzle in Solutions.all.Keys -> puzzle.Year ]
+    [
+        yield! [ firstYear .. latestYear () ]
+        for puzzle in progress.Keys -> puzzle.Year
+        for puzzle in Solutions.all.Keys -> puzzle.Year
+    ]
     |> List.distinct
     |> List.sort
 
 let private totals progress year =
-    let earned = List.sum [ for day in 1 .. dayCount year -> starsFor { Year = year; Day = day } progress ]
+    let earned =
+        List.sum
+            [
+                for day in 1 .. dayCount year -> starsFor { Year = year; Day = day } progress
+            ]
+
     earned, 2 * dayCount year
 
 let private readmeTable progress =
     let text = StringBuilder()
     let line (s: string) = text.Append(s).Append('\n') |> ignore
-    let row (cells: string list) = line ("| " + String.Join(" | ", cells) + " |")
+
+    let row (cells: string list) =
+        line ("| " + String.Join(" | ", cells) + " |")
+
     let years = yearsToShow progress |> List.rev
     let maxDay = years |> List.map dayCount |> List.max
 
@@ -80,7 +92,10 @@ let private readmeTable progress =
                     | 1 -> "★☆"
                     | _ -> "·"
 
-                if Solutions.all.ContainsKey puzzle then $"[{mark}]({year}/Day%02d{day}.fs)" else mark
+                if Solutions.all.ContainsKey puzzle then
+                    $"[{mark}]({year}/Day%02d{day}.fs)"
+                else
+                    mark
 
         row (string day :: List.map cell years)
 
@@ -101,7 +116,10 @@ let updateReadme progress =
         failwith $"README.md must contain {startMarker} followed by {endMarker}."
 
     let updated =
-        readme.Substring(0, start + startMarker.Length) + "\n" + readmeTable progress + readme.Substring stop
+        readme.Substring(0, start + startMarker.Length)
+        + "\n"
+        + readmeTable progress
+        + readme.Substring stop
 
     // Compared without line endings, so a CRLF checkout doesn't count as a change.
     if updated <> readme then
@@ -115,10 +133,12 @@ let private save (progress: Map<Puzzle, int>) =
         |> Seq.sort
         |> Seq.map (fun year ->
             let days =
-                [| for day in 1 .. dayCount year ->
-                       match starsFor { Year = year; Day = day } progress with
-                       | 0 -> '.'
-                       | stars -> char (int '0' + stars) |]
+                [|
+                    for day in 1 .. dayCount year ->
+                        match starsFor { Year = year; Day = day } progress with
+                        | 0 -> '.'
+                        | stars -> char (int '0' + stars)
+                |]
 
             $"{year} {String days}")
 

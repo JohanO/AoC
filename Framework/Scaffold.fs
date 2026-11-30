@@ -7,17 +7,17 @@ open AoC.Workspace
 let private marker = "<!-- New solutions are added above this line -->"
 
 let private template puzzle =
-    [ sprintf "module Year%d.Day%02d" puzzle.Year puzzle.Day
-      ""
-      "open System"
-      "open AoC"
-      ""
-      "let part1 (input: string) : int64 ="
-      "    raise (NotImplementedException())"
-      ""
-      "let part2 (input: string) : int64 ="
-      "    raise (NotImplementedException())"
-      "" ]
+    [
+        sprintf "module Year%d.Day%02d" puzzle.Year puzzle.Day
+        ""
+        "open System"
+        "open AoC"
+        ""
+        "let part1 (input: string) : int64 = raise (NotImplementedException())"
+        ""
+        "let part2 (input: string) : int64 = raise (NotImplementedException())"
+        ""
+    ]
     |> String.concat "\r\n"
 
 let private createFile (file: string) (content: string) =

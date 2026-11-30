@@ -44,6 +44,29 @@ Change the return type to whatever the answer is. A part can also return `unit` 
 The input has LF line endings and no trailing newline. `Input.lines input` splits it into lines.
 Don't read files in a solution, and don't compute from the input in top-level values.
 
+## Formatting
+
+The code is formatted with [Fantomas](https://fsprojects.github.io/fantomas/), using its default style.
+It is a local .NET tool, with the version pinned in `dotnet-tools.json`.
+
+```powershell
+dotnet tool restore        # once after cloning
+dotnet fantomas .          # format all files
+dotnet fantomas --check .  # list unformatted files without changing them
+```
+
+Visual Studio doesn't run Fantomas by itself. To format the open file from Visual Studio, add an entry
+under **Tools > External Tools**:
+
+| Field | Value |
+|---|---|
+| Title | Fantomas: format file |
+| Command | `dotnet` |
+| Arguments | `fantomas "$(ItemPath)"` |
+| Initial directory | `$(SolutionDir)` |
+
+Select **Use Output window**, and save the file before running it.
+
 ## Puzzle inputs
 
 | File | Content |

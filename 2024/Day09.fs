@@ -6,13 +6,12 @@ type Block =
 
 
 let parse (input: string) =
-    input.ToCharArray()
-    |> Array.map (fun c -> int c - int '0')
+    input.ToCharArray() |> Array.map (fun c -> int c - int '0')
 
 let toBlocks input =
     input
     |> Array.indexed
-    |> Array.collect (fun (i, v) -> 
+    |> Array.collect (fun (i, v) ->
         let b = if i % 2 = 0 then Occupied(i / 2) else Free
         Array.replicate v b)
 
@@ -22,7 +21,11 @@ let rec compact l r (disk: Block[]) =
     else
         match (disk[l], disk[r]) with
         | (Free, Free) -> compact l (r - 1) disk
-        | (Free, Occupied id) -> disk |> Array.updateAt l (Occupied id) |> Array.updateAt r Free |> compact (l + 1) (r - 1)
+        | (Free, Occupied id) ->
+            disk
+            |> Array.updateAt l (Occupied id)
+            |> Array.updateAt r Free
+            |> compact (l + 1) (r - 1)
         | (Occupied _, Free) -> compact (l + 1) (r - 1) disk
         | (Occupied _, Occupied _) -> compact (l + 1) r disk
 
@@ -45,9 +48,14 @@ let rec compact2 r (disk: Block[]) =
         match disk[r] with
         | Free -> compact2 (r - 1) disk
         | Occupied id ->
-            let length = disk[..r] |> Array.rev |> Array.takeWhile ((=) (Occupied id)) |> Array.length
+            let length =
+                disk[..r] |> Array.rev |> Array.takeWhile ((=) (Occupied id)) |> Array.length
+
             let newR = r - length
-            let l = [ 0..r ] |> List.tryFind (fun l -> disk[l .. (l + length - 1)] |> Array.forall ((=) Free))
+
+            let l =
+                [ 0..r ]
+                |> List.tryFind (fun l -> disk[l .. (l + length - 1)] |> Array.forall ((=) Free))
 
             match l with
             | None -> compact2 newR disk

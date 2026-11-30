@@ -23,9 +23,10 @@ let firstPart input =
 
 
 
-let fullRx = new Regex(@"mul[\(]\d+,\d+[\)]|don't[\(][\)]|do[\(][\)]", RegexOptions.Compiled)
+let fullRx =
+    new Regex(@"mul[\(]\d+,\d+[\)]|don't[\(][\)]|do[\(][\)]", RegexOptions.Compiled)
 
-type Instruction = 
+type Instruction =
     | Mul of int * int
     | Dont
     | Do
@@ -34,7 +35,7 @@ type State =
     | Enabled of int
     | Disabled of int
 
-let toInstruction (s : string) =
+let toInstruction (s: string) =
     match s.Substring(0, 3) with
     | "mul" -> numbers s |> Mul
     | "don" -> Dont
@@ -43,12 +44,12 @@ let toInstruction (s : string) =
 
 let step state instruction =
     match state with
-    | Enabled sum -> 
+    | Enabled sum ->
         match instruction with
-        | Mul (a, b) -> Enabled (sum + a * b)
+        | Mul(a, b) -> Enabled(sum + a * b)
         | Dont -> Disabled sum
         | Do -> Enabled sum
-    | Disabled sum -> 
+    | Disabled sum ->
         match instruction with
         | Mul _ -> Disabled sum
         | Dont -> Disabled sum

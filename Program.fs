@@ -58,14 +58,16 @@ let private run puzzle options =
 /// Only uses inputs already on disk, so it never sends a burst of downloads.
 let private runAll year =
     let results =
-        [ for p in Solutions.all.Keys do
-              if year |> Option.forall ((=) p.Year) then
-                  let file = FileInfo(inputPath p)
+        [
+            for p in Solutions.all.Keys do
+                if year |> Option.forall ((=) p.Year) then
+                    let file = FileInfo(inputPath p)
 
-                  if file.Exists && file.Length > 0L then
-                      yield Runner.run p Runner.Real None
-                  else
-                      printfn "== %d day %d == skipped, no input file" p.Year p.Day ]
+                    if file.Exists && file.Length > 0L then
+                        yield Runner.run p Runner.Real None
+                    else
+                        printfn "== %d day %d == skipped, no input file" p.Year p.Day
+        ]
 
     if List.forall id results then 0 else 1
 

@@ -10,8 +10,10 @@ open System.Text.RegularExpressions
 open AoC.Workspace
 
 type Solution =
-    { Puzzle: Puzzle
-      Parts: (int * (string -> obj)) list }
+    {
+        Puzzle: Puzzle
+        Parts: (int * (string -> obj)) list
+    }
 
 let private tryPart (moduleType: Type) (number: int) =
     let found =
@@ -31,8 +33,19 @@ let all: Map<Puzzle, Solution> =
         let m = Regex.Match(string t.FullName, @"^Year(\d{4})\.Day(\d{2})$")
 
         if m.Success then
-            let puzzle = { Year = int m.Groups[1].Value; Day = int m.Groups[2].Value }
-            Some(puzzle, { Puzzle = puzzle; Parts = List.choose (tryPart t) [ 1; 2 ] })
+            let puzzle =
+                {
+                    Year = int m.Groups[1].Value
+                    Day = int m.Groups[2].Value
+                }
+
+            Some(
+                puzzle,
+                {
+                    Puzzle = puzzle
+                    Parts = List.choose (tryPart t) [ 1; 2 ]
+                }
+            )
         else
             None)
     |> Map.ofSeq

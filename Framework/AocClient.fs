@@ -35,7 +35,10 @@ let private get (url: string) =
 
     use handler = new HttpClientHandler(UseCookies = false, AllowAutoRedirect = false)
     use client = new HttpClient(handler)
-    use request = new HttpRequestMessage(HttpMethod.Get, "https://adventofcode.com" + url)
+
+    use request =
+        new HttpRequestMessage(HttpMethod.Get, "https://adventofcode.com" + url)
+
     request.Headers.Add("Cookie", $"session={session}")
 
     // The site asks automated tools to identify themselves. Set AOC_USER_AGENT to add contact details.
@@ -75,14 +78,16 @@ let fetchStars (year: int) =
         failwith "The calendar page is not logged in. Has the session cookie expired?"
 
     let days =
-        [ for m in Regex.Matches(html, "aria-label=\"Day (\\d+)(?:, (one star|two stars))?\"") do
-              let stars =
-                  match m.Groups[2].Value with
-                  | "two stars" -> 2
-                  | "one star" -> 1
-                  | _ -> 0
+        [
+            for m in Regex.Matches(html, "aria-label=\"Day (\\d+)(?:, (one star|two stars))?\"") do
+                let stars =
+                    match m.Groups[2].Value with
+                    | "two stars" -> 2
+                    | "one star" -> 1
+                    | _ -> 0
 
-              yield int m.Groups[1].Value, stars ]
+                yield int m.Groups[1].Value, stars
+        ]
 
     if days.IsEmpty then
         failwith $"Found no days on the {year} calendar page. The page layout may have changed."
