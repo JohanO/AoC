@@ -46,6 +46,7 @@
     <Compile Include="2026\Day10.fs" />
     <Compile Include="2026\Day11.fs" />
     <Compile Include="2026\Day12.fs" />
+    <Compile Include="2015\Day08.fs" />
     <!-- New solutions are added above this line -->
     <Compile Include="Framework\Workspace.fs" />
     <Compile Include="Framework\Solutions.fs" />
