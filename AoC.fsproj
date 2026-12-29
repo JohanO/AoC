@@ -53,6 +53,7 @@
     <Compile Include="2015\Day12.fs" />
     <Compile Include="2015\Day13.fs" />
     <Compile Include="2015\Day14.fs" />
+    <Compile Include="2015\Day15.fs" />
     <!-- New solutions are added above this line -->
     <Compile Include="Framework\Workspace.fs" />
     <Compile Include="Framework\Solutions.fs" />
